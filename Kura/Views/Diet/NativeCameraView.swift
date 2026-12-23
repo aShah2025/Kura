@@ -48,7 +48,10 @@ struct NativeCameraView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingCamera) {
+        .sheet(isPresented: $showingCamera, onDismiss: {
+            // Closed without a photo, so show the start screen again instead of a blank one
+            if flowState == .capturing { flowState = .initial }
+        }) {
             AppleImagePicker { image in
                 print("📸 Received image in callback, updating state...")
                 // Small delay to ensure sheet dismissal completes
