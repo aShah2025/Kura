@@ -619,9 +619,14 @@ struct AppleImagePicker: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let picker = UIImagePickerController()
         picker.delegate = context.coordinator
-        picker.sourceType = .camera
         picker.allowsEditing = false
-        picker.cameraDevice = .rear
+        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+            picker.sourceType = .camera
+            picker.cameraDevice = .rear
+        } else {
+            // The simulator has no camera, and asking for one crashes the app
+            picker.sourceType = .photoLibrary
+        }
         return picker
     }
     
