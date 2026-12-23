@@ -180,34 +180,9 @@ struct StartFastingView: View {
             ModernDurationSlider(
                 duration: $customDuration,
                 range: durationRange,
-                step: 0.5
+                step: 0.5,
+                quickDurations: selectedFastingType.presetDurations
             )
-            
-            // Quick preset buttons for all types
-            HStack(spacing: 8) {
-                Text("Quick presets:")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                
-                ForEach(presetDurations, id: \.self) { preset in
-                    Button(action: {
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
-                            customDuration = preset
-                        }
-                    }) {
-                        Text(formatPresetDuration(preset))
-                            .font(.caption2)
-                            .fontWeight(.medium)
-                            .foregroundColor(customDuration == preset ? .white : .blue)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .fill(customDuration == preset ? Color.blue : Color.blue.opacity(0.1))
-                            )
-                    }
-                }
-            }
         }
     }
     
@@ -274,38 +249,6 @@ struct StartFastingView: View {
             return 12...48 // 12 hours to 2 days (dry fasting is more intense)
         case .custom:
             return 1...168 // 1 hour to 1 week for custom
-        }
-    }
-    
-    private var presetDurations: [Double] {
-        switch selectedFastingType {
-        case .intermittent:
-            return [14, 16, 18, 20]
-        case .twentyFourHour:
-            return [20, 22, 24, 26]
-        case .juice:
-            return [24, 36, 48, 72]
-        case .water:
-            return [24, 36, 48, 72]
-        case .dry:
-            return [16, 20, 24, 36]
-        case .custom:
-            return [12, 16, 24, 36, 48, 72]
-        }
-    }
-    
-    private func formatPresetDuration(_ hours: Double) -> String {
-        let totalHours = Int(hours)
-        if totalHours >= 24 {
-            let days = totalHours / 24
-            let remainingHours = totalHours % 24
-            if remainingHours == 0 {
-                return "\(days)d"
-            } else {
-                return "\(days)d\(remainingHours)h"
-            }
-        } else {
-            return "\(totalHours)h"
         }
     }
     

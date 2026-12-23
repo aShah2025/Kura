@@ -9,16 +9,18 @@ struct ModernDurationSlider: View {
     @Binding var duration: Double // in hours
     let range: ClosedRange<Double>
     let step: Double
+    let quickDurations: [Double]
     
     @State private var isDragging = false
     @State private var dragOffset: CGFloat = 0
     
     private let hapticFeedback = UIImpactFeedbackGenerator(style: .light)
     
-    init(duration: Binding<Double>, range: ClosedRange<Double> = 1...72, step: Double = 0.5) {
+    init(duration: Binding<Double>, range: ClosedRange<Double> = 1...72, step: Double = 0.5, quickDurations: [Double] = FastingType.custom.presetDurations) {
         self._duration = duration
         self.range = range
         self.step = step
+        self.quickDurations = quickDurations
     }
     
     var body: some View {
@@ -95,7 +97,7 @@ struct ModernDurationSlider: View {
             .frame(height: 40)
             
             // Quick Duration Buttons
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 ForEach(quickDurations, id: \.self) { quickDuration in
                     Button(action: {
                         withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
@@ -103,11 +105,13 @@ struct ModernDurationSlider: View {
                         }
                         hapticFeedback.impactOccurred()
                     }) {
-                        Text(formatQuickDuration(quickDuration))
+                        Text(formatDuration(quickDuration))
                             .font(.caption)
                             .fontWeight(.semibold)
                             .foregroundColor(duration == quickDuration ? .white : .blue)
-                            .padding(.horizontal, 12)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            .frame(maxWidth: .infinity)
                             .padding(.vertical, 8)
                             .background(
                                 RoundedRectangle(cornerRadius: 16)
@@ -121,13 +125,13 @@ struct ModernDurationSlider: View {
             
             // Range Labels
             HStack {
-                Text(formatQuickDuration(range.lowerBound))
+                Text(formatDuration(range.lowerBound))
                     .font(.caption)
                     .foregroundColor(.secondary)
                 
                 Spacer()
                 
-                Text(formatQuickDuration(range.upperBound))
+                Text(formatDuration(range.upperBound))
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -156,10 +160,6 @@ struct ModernDurationSlider: View {
         } else {
             return [.red, .pink]
         }
-    }
-    
-    private var quickDurations: [Double] {
-        [12, 16, 18, 24, 36, 48]
     }
     
     // MARK: - Helper Methods
@@ -197,16 +197,6 @@ struct ModernDurationSlider: View {
             return "\(totalHours)h"
         } else {
             return "\(totalHours)h \(minutes)m"
-        }
-    }
-    
-    private func formatQuickDuration(_ hours: Double) -> String {
-        let totalHours = Int(hours)
-        if totalHours >= 24 {
-            let days = totalHours / 24
-            return "\(days)d"
-        } else {
-            return "\(totalHours)h"
         }
     }
 }

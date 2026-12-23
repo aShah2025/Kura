@@ -117,7 +117,8 @@ struct FastingTypeDetailView: View {
             ModernDurationSlider(
                 duration: $selectedDuration,
                 range: durationRange,
-                step: 0.5
+                step: 0.5,
+                quickDurations: fastingType.presetDurations
             )
         }
     }
