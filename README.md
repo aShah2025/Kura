@@ -37,7 +37,7 @@ You need Xcode 16.4 or newer, and an [OpenAI API key](https://platform.openai.co
 
 3. Open `Kura.xcodeproj`, pick a simulator and press Run.
 
-Photo logging needs an iPhone on iOS 18.5 or newer. The simulator has no camera, and tapping Take Photo there closes the app. To install Kura on your iPhone, choose your own team and a new bundle identifier under Signing & Capabilities.
+The simulator has no camera, so Take Photo opens its photo library instead. Drag a picture of food onto the simulator to add it there. To take photos, run Kura on an iPhone with iOS 18.5 or newer. To install it on your iPhone, choose your own team and a new bundle identifier under Signing & Capabilities.
 
 Without a key the app still builds and runs. Photo logging, the coach and the meal ideas show an error until you add one.
 
@@ -50,8 +50,8 @@ Xcode copies `Secrets.plist` into the app, so anyone with a copy of the app can 
 Everything here goes to OpenAI, and only when you use the feature.
 
 - Photo logging sends the meal photo.
-- The coach and the meal ideas send your profile, including your name, with your goals and recent food.
-- The coach also sends your height, weight, diet plan and fasting history.
+- The coach and the meal ideas send your age, gender, goals and recent food. They leave out the name in your profile.
+- The coach also sends your height, weight, diet plan, fasting history and what you type in the chat.
 - The meal ideas also send your food restrictions, today's water and today's activity from Apple Health.
 
 ## Not finished
