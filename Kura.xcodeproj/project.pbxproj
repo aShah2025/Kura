@@ -294,6 +294,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Kura/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Kura uses your camera to scan and identify food items for accurate nutrition tracking and calorie logging. This helps you maintain your fasting and dieting goals by automatically recognizing meals.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -324,6 +325,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Kura/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Kura uses your camera to scan and identify food items for accurate nutrition tracking and calorie logging. This helps you maintain your fasting and dieting goals by automatically recognizing meals.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
