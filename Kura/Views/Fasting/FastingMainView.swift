@@ -389,9 +389,7 @@ struct FastingMainView: View {
                 HStack(spacing: 12) {
                     ForEach([FastingType.twentyFourHour, .intermittent, .custom, .water], id: \.self) { type in
                         NavigationLink(destination: FastingTypeDetailView(fastingType: type)) {
-                            FastingTypeQuickCard(type: type) {
-                                // This action is now handled by NavigationLink
-                            }
+                            FastingTypeQuickCard(type: type)
                         }
                         .buttonStyle(PlainButtonStyle())
                     }
@@ -804,28 +802,25 @@ struct FastingMetric: View {
     }
 }
 
+// Goes inside a NavigationLink, so it can't be a button itself: it would take the tap
 struct FastingTypeQuickCard: View {
     let type: FastingType
-    let action: () -> Void
     
     var body: some View {
-        Button(action: action) {
-            VStack(spacing: 8) {
-                Image(systemName: type.systemImage)
-                    .font(.title2)
-                    .foregroundColor(.blue)
-                
-                Text(type.rawValue)
-                    .font(.caption)
-                    .fontWeight(.medium)
-                    .multilineTextAlignment(.center)
-            }
-            .frame(width: 100, height: 80)
-            .background(Color(.systemBackground))
-            .cornerRadius(12)
-            .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
+        VStack(spacing: 8) {
+            Image(systemName: type.systemImage)
+                .font(.title2)
+                .foregroundColor(.blue)
+            
+            Text(type.rawValue)
+                .font(.caption)
+                .fontWeight(.medium)
+                .multilineTextAlignment(.center)
         }
-        .buttonStyle(PlainButtonStyle())
+        .frame(width: 100, height: 80)
+        .background(Color(.systemBackground))
+        .cornerRadius(12)
+        .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
     }
 }
 

@@ -10,45 +10,37 @@ struct FastingTypeDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query private var streakData: [StreakData]
+    @Query private var fastingSessions: [FastingSession]
     
     let fastingType: FastingType
     @State private var selectedDuration: Double = 16
     @State private var notes: String = ""
     
     var body: some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: 24) {
-                    // Header with fasting type info
-                    headerSection
-                    
-                    // Detailed description
-                    descriptionSection
-                    
-                    // Duration selector with modern slider
-                    durationSection
-                    
-                    // Benefits section
-                    benefitsSection
-                    
-                    // Notes section
-                    notesSection
-                    
-                    // Start button
-                    startButton
-                }
-                .padding()
+        ScrollView {
+            VStack(spacing: 24) {
+                // Header with fasting type info
+                headerSection
+                
+                // Detailed description
+                descriptionSection
+                
+                // Duration selector with modern slider
+                durationSection
+                
+                // Benefits section
+                benefitsSection
+                
+                // Notes section
+                notesSection
+                
+                // Start button
+                startButton
             }
-            .dismissKeyboardOnTap()
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Back") {
-                        dismiss()
-                    }
-                }
-            }
+            .padding()
         }
+        .dismissKeyboardOnTap()
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             setDefaultDuration()
         }
@@ -150,30 +142,44 @@ struct FastingTypeDetailView: View {
     }
     
     private var startButton: some View {
-        Button(action: startFasting) {
-            HStack {
-                Image(systemName: "play.fill")
-                Text("Start \(fastingType.rawValue)")
-                    .fontWeight(.semibold)
-            }
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background(
-                LinearGradient(
-                    colors: [.blue, .cyan],
-                    startPoint: .leading,
-                    endPoint: .trailing
+        VStack(spacing: 8) {
+            Button(action: startFasting) {
+                HStack {
+                    Image(systemName: "play.fill")
+                    Text("Start \(fastingType.rawValue)")
+                        .fontWeight(.semibold)
+                }
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(
+                    LinearGradient(
+                        colors: [.blue, .cyan],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
                 )
-            )
-            .foregroundColor(.white)
-            .cornerRadius(16)
-            .shadow(color: .blue.opacity(0.3), radius: 8, x: 0, y: 4)
+                .foregroundColor(.white)
+                .cornerRadius(16)
+                .shadow(color: .blue.opacity(0.3), radius: 8, x: 0, y: 4)
+            }
+            .scaleEffect(1.0)
+            .animation(.spring(response: 0.3), value: selectedDuration)
+            .disabled(hasFastInProgress)
+            .opacity(hasFastInProgress ? 0.5 : 1)
+            
+            if hasFastInProgress {
+                Text("End your current fast before you start another one.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
         }
-        .scaleEffect(1.0)
-        .animation(.spring(response: 0.3), value: selectedDuration)
     }
     
     // MARK: - Computed Properties
+    
+    private var hasFastInProgress: Bool {
+        fastingSessions.contains { $0.isActive || $0.isPaused }
+    }
     
     private var detailedDescription: String {
         switch fastingType {
