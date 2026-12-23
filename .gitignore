@@ -1,0 +1,11 @@
+# Holds the OpenAI key. Copy Secrets.example.plist to make one.
+Secrets.plist
+
+# Xcode
+xcuserdata/
+build/
+DerivedData/
+*.ipa
+
+# macOS
+.DS_Store
