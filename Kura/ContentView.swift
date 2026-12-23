@@ -2,55 +2,47 @@
 //  ContentView.swift
 //  Kura
 //
-//  Created by Aaditya Shah on 8/6/25.
-//
 
 import SwiftUI
 import SwiftData
 
 struct ContentView: View {
+    @State private var hasCompletedOnboarding = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+    @State private var hasSeenTutorial = UserDefaults.standard.bool(forKey: "hasSeenTutorial")
+    @State private var showTutorial = false
+    
     @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
+    
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+        Group {
+            if hasCompletedOnboarding {
+                MainTabView()
+                    .onAppear {
+                        // Configure services with model context
+                        UserPreferencesService.shared.configure(with: modelContext)
+                        AchievementService.shared.configure(with: modelContext)
+                        
+                        // Show tutorial if not seen
+                        if !hasSeenTutorial {
+                            showTutorial = true
+                        }
                     }
-                }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
+                    .fullScreenCover(isPresented: $showTutorial) {
+                        WelcomeTutorialView()
+                            .onDisappear {
+                                UserDefaults.standard.set(true, forKey: "hasSeenTutorial")
+                                hasSeenTutorial = true
+                            }
                     }
-                }
+            } else {
+                OnboardingView()
             }
-        } detail: {
-            Text("Select an item")
         }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
+        .onAppear {
+            // Onboarding status is already checked via UserDefaults
         }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
+        .onReceive(NotificationCenter.default.publisher(for: .onboardingCompleted)) { _ in
+            hasCompletedOnboarding = true
         }
     }
 }

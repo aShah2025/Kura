@@ -2,8 +2,6 @@
 //  KuraApp.swift
 //  Kura
 //
-//  Created by Aaditya Shah on 8/6/25.
-//
 
 import SwiftUI
 import SwiftData
@@ -12,7 +10,18 @@ import SwiftData
 struct KuraApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            UserProfile.self,
+            FastingSession.self,
+            FoodEntry.self,
+            DietPlan.self,
+            StreakData.self,
+            UserPreferences.self,
+            Achievement.self,
+            ChatMessage.self,
+            WorkoutData.self,
+            DailyActivity.self,
+            FoodRestriction.self,
+            WaterIntake.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
