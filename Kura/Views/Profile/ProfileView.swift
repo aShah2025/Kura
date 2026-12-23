@@ -383,6 +383,7 @@ struct ProfileView: View {
                     }
                     .padding(.vertical, 12)
                     .padding(.horizontal, 16)
+                    .contentShape(Rectangle()) // so the blank space takes taps too
                 }
                 .buttonStyle(PlainButtonStyle())
                 
@@ -408,6 +409,7 @@ struct ProfileView: View {
                     }
                     .padding(.vertical, 12)
                     .padding(.horizontal, 16)
+                    .contentShape(Rectangle()) // so the blank space takes taps too
                 }
                 .buttonStyle(PlainButtonStyle())
             }
@@ -575,6 +577,7 @@ struct SettingsRow: View {
             }
             .padding(.vertical, 12)
             .padding(.horizontal, 16)
+            .contentShape(Rectangle()) // so the blank space takes taps too
         }
         .buttonStyle(PlainButtonStyle())
     }
