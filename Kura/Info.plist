@@ -6,5 +6,9 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Kura needs access to your health data to track workouts, calories burned, heart rate, steps, and activity from Apple Health and Apple Watch to provide personalized nutrition insights.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Kura would like to save your nutrition data (calories, protein, carbs, fat) to Apple Health so you can track your nutrition alongside your other health metrics.</string>
 </dict>
 </plist>
