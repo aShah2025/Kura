@@ -63,7 +63,6 @@ class MealRecommendationService: ObservableObject {
         // User profile
         if let profile = profile {
             context += "USER PROFILE:\n"
-            context += "- Name: \(profile.name)\n"
             if let age = profile.age {
                 context += "- Age: \(age)\n"
             }

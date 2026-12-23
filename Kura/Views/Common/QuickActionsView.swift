@@ -11,9 +11,8 @@ struct QuickActionsView: View {
     @Query private var activeFastingSessions: [FastingSession]
     @Query private var waterIntakes: [WaterIntake]
     @State private var showingFastingStart = false
-    @State private var showingFoodCamera = false
+    @State private var cameraMeal: MealType? // The camera sheet is closed while this is nil
     @State private var showingWaterLog = false
-    @State private var selectedMealType: MealType = .breakfast
     
     private var suggestedMealType: MealType {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -72,8 +71,7 @@ struct QuickActionsView: View {
                     subtitle: suggestedMealType == .breakfast ? "Suggested" : "Log meal",
                     color: suggestedMealType == .breakfast ? .blue : .orange,
                     action: {
-                        selectedMealType = .breakfast
-                        showingFoodCamera = true
+                        cameraMeal = .breakfast
                     }
                 )
                 
@@ -84,8 +82,7 @@ struct QuickActionsView: View {
                     subtitle: suggestedMealType == .lunch ? "Suggested" : "Log meal",
                     color: suggestedMealType == .lunch ? .blue : .yellow,
                     action: {
-                        selectedMealType = .lunch
-                        showingFoodCamera = true
+                        cameraMeal = .lunch
                     }
                 )
                 
@@ -96,8 +93,7 @@ struct QuickActionsView: View {
                     subtitle: suggestedMealType == .dinner ? "Suggested" : "Log meal",
                     color: suggestedMealType == .dinner ? .blue : .purple,
                     action: {
-                        selectedMealType = .dinner
-                        showingFoodCamera = true
+                        cameraMeal = .dinner
                     }
                 )
                 
@@ -108,8 +104,7 @@ struct QuickActionsView: View {
                     subtitle: suggestedMealType == .snack ? "Suggested" : "Log snack",
                     color: suggestedMealType == .snack ? .blue : .green,
                     action: {
-                        selectedMealType = .snack
-                        showingFoodCamera = true
+                        cameraMeal = .snack
                     }
                 )
                 
@@ -128,8 +123,8 @@ struct QuickActionsView: View {
         .sheet(isPresented: $showingFastingStart) {
             StartFastingView()
         }
-        .sheet(isPresented: $showingFoodCamera) {
-            NativeCameraView(selectedMealType: selectedMealType)
+        .sheet(item: $cameraMeal) { mealType in
+            NativeCameraView(selectedMealType: mealType)
         }
         .sheet(isPresented: $showingWaterLog) {
             WaterLogSheet(onLog: { amount in

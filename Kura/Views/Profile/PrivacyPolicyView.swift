@@ -18,7 +18,7 @@ struct PrivacyPolicyView: View {
                             .font(.largeTitle)
                             .fontWeight(.bold)
                         
-                        Text("Last updated: October 22, 2025")
+                        Text("Last updated: December 22, 2026")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
@@ -33,9 +33,9 @@ struct PrivacyPolicyView: View {
                     PolicySection(
                         title: "What Data We Collect",
                         content: """
-                        • Profile Information: Name, age, height, weight, and health goals
+                        • Profile Information: Name, age, gender, height, weight, and health goals
                         • Health Data: Fasting sessions, meal logs, water intake, and activity data
-                        • Apple Health Data: Steps, calories burned, exercise minutes (with your permission)
+                        • Apple Health Data: Steps, distance, calories burned, exercise, heart rate and workouts (with your permission)
                         • Photos: Food images you scan for AI recognition
                         """
                     )
@@ -47,7 +47,6 @@ struct PrivacyPolicyView: View {
                         • Personalized Recommendations: AI analyzes your data to suggest meals and insights
                         • Progress Tracking: Display your nutrition trends and achievements
                         • Health Integration: Sync with Apple Health for comprehensive tracking
-                        • App Improvement: Understand feature usage to improve your experience
                         """
                     )
                     
@@ -56,7 +55,8 @@ struct PrivacyPolicyView: View {
                         title: "Data Storage & Security",
                         content: """
                         • Local Storage: All your data is stored on your device using SwiftData
-                        • No Cloud Backup: We don't automatically upload your data to servers
+                        • No Kura Servers: Your data only leaves your device when you use an AI feature
+                        • iCloud Backup: If you back up your iPhone to iCloud, the backup includes Kura's data
                         • Apple Health: Health data syncs through Apple's secure HealthKit
                         • Encryption: Your data is encrypted on your device
                         """
@@ -66,10 +66,11 @@ struct PrivacyPolicyView: View {
                     PolicySection(
                         title: "AI Processing",
                         content: """
-                        • Food Recognition: Images are sent to OpenAI for AI analysis
-                        • Meal Recommendations: Anonymized data is sent to GPT for personalized suggestions
-                        • No PII Shared: We never send your name or identifying information to AI services
-                        • Temporary Processing: AI providers don't store your data after processing
+                        • Food Recognition: Your photo is sent to OpenAI, then the names of the foods it finds
+                        • AI Coach: Your messages are sent with your age, gender, height, weight, goals, diet plan, fasts and meals
+                        • Meal Recommendations: Your age, gender, goals, food restrictions and recent meals are sent, with today's water and Apple Health activity
+                        • Your Name: We leave the name in your profile out. The coach sends whatever you type, so leave out anything you want to keep private
+                        • Storage at OpenAI: OpenAI may keep requests for up to 30 days to check for abuse
                         """
                     )
                     
@@ -78,8 +79,8 @@ struct PrivacyPolicyView: View {
                         title: "Your Rights",
                         content: """
                         • Access Your Data: View all your stored information anytime
-                        • Export Data: Download your complete data in JSON format
-                        • Delete Data: Remove your profile and all associated data
+                        • Export Data: Save your profile, fasts and streaks in JSON format
+                        • Delete Data: Delete foods and chats in the app, or delete Kura to remove everything it stored on your device
                         • Revoke Permissions: Control Apple Health access in iOS Settings
                         """
                     )
@@ -88,7 +89,7 @@ struct PrivacyPolicyView: View {
                     PolicySection(
                         title: "Third-Party Services",
                         content: """
-                        • OpenAI: AI food recognition and meal recommendations
+                        • OpenAI: AI food recognition, meal recommendations and the AI coach
                         • Apple HealthKit: Health data integration (requires your permission)
                         • No Analytics: We don't use third-party analytics or tracking
                         • No Ads: Kura is ad-free and doesn't share data with advertisers

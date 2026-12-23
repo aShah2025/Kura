@@ -13,7 +13,7 @@ struct StartFastingView: View {
     @Query private var streakData: [StreakData]
     
     @State private var selectedFastingType: FastingType = .twentyFourHour
-    @State private var customDuration: Double = 16 // hours
+    @State private var customDuration: Double = 24 // hours, to match the type above
     @State private var notes: String = ""
     @State private var showingCustomDurationPicker = false
     @State private var showingModernSlider = false

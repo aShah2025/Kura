@@ -48,7 +48,10 @@ struct NativeCameraView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingCamera) {
+        .sheet(isPresented: $showingCamera, onDismiss: {
+            // Closed without a photo, so show the start screen again instead of a blank one
+            if flowState == .capturing { flowState = .initial }
+        }) {
             AppleImagePicker { image in
                 print("📸 Received image in callback, updating state...")
                 // Small delay to ensure sheet dismissal completes
@@ -619,9 +622,14 @@ struct AppleImagePicker: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let picker = UIImagePickerController()
         picker.delegate = context.coordinator
-        picker.sourceType = .camera
         picker.allowsEditing = false
-        picker.cameraDevice = .rear
+        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+            picker.sourceType = .camera
+            picker.cameraDevice = .rear
+        } else {
+            // The simulator has no camera, and asking for one crashes the app
+            picker.sourceType = .photoLibrary
+        }
         return picker
     }
     
