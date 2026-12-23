@@ -16,39 +16,30 @@ struct FastingTypeDetailView: View {
     @State private var notes: String = ""
     
     var body: some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: 24) {
-                    // Header with fasting type info
-                    headerSection
-                    
-                    // Detailed description
-                    descriptionSection
-                    
-                    // Duration selector with modern slider
-                    durationSection
-                    
-                    // Benefits section
-                    benefitsSection
-                    
-                    // Notes section
-                    notesSection
-                    
-                    // Start button
-                    startButton
-                }
-                .padding()
+        ScrollView {
+            VStack(spacing: 24) {
+                // Header with fasting type info
+                headerSection
+                
+                // Detailed description
+                descriptionSection
+                
+                // Duration selector with modern slider
+                durationSection
+                
+                // Benefits section
+                benefitsSection
+                
+                // Notes section
+                notesSection
+                
+                // Start button
+                startButton
             }
-            .dismissKeyboardOnTap()
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Back") {
-                        dismiss()
-                    }
-                }
-            }
+            .padding()
         }
+        .dismissKeyboardOnTap()
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             setDefaultDuration()
         }
