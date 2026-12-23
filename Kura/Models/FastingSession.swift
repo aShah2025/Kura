@@ -35,6 +35,17 @@ enum FastingType: String, CaseIterable, Codable {
         case .dry: return "No food or water"
         }
     }
+    
+    // Hours for the shortcut buttons under the duration slider
+    var presetDurations: [Double] {
+        switch self {
+        case .twentyFourHour: return [20, 22, 24, 26]
+        case .custom: return [12, 16, 24, 36, 48, 72]
+        case .intermittent: return [14, 16, 18, 20]
+        case .juice, .water: return [24, 36, 48, 72]
+        case .dry: return [16, 20, 24, 36]
+        }
+    }
 }
 
 enum FastingStatus: String, Codable {
