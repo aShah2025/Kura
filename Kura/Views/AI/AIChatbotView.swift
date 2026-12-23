@@ -237,7 +237,7 @@ struct AIChatbotView: View {
     
     private func viewContext() {
         // Show the system prompt to user (for transparency)
-        let message = ChatMessage(role: .assistant, content: "Here's everything I know about you:\n\n\(systemPrompt)")
+        let message = ChatMessage(role: .assistant, content: "\(AIChatbotService.savedPromptIntro)\n\n\(systemPrompt)")
         modelContext.insert(message)
     }
     

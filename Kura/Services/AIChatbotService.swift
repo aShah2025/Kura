@@ -9,6 +9,8 @@ import Foundation
 import SwiftData
 
 class AIChatbotService: ObservableObject {
+    static let savedPromptIntro = "Here's everything I know about you:"
+    
     private let apiKey: String
     
     init(apiKey: String = APIConfig.openAIAPIKey) {
@@ -246,7 +248,10 @@ class AIChatbotService: ObservableObject {
         ])
         
         // Add conversation history (last 20 messages to avoid token limits)
-        let recentHistory = conversationHistory.suffix(20)
+        // Skip copies of the prompt saved by "View My Data": older versions put the user's name in them.
+        let recentHistory = conversationHistory
+            .filter { !($0.role == .assistant && $0.content.hasPrefix(Self.savedPromptIntro)) }
+            .suffix(20)
         for message in recentHistory {
             messages.append([
                 "role": message.role.rawValue,
