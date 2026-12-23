@@ -34,7 +34,6 @@ class AIChatbotService: ObservableObject {
             prompt += """
             
             ## USER PROFILE:
-            - Name: \(profile.name)
             """
             
             if let age = profile.age {
