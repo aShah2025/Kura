@@ -15,9 +15,8 @@ struct DietMainView: View {
     
     @State private var showingStartDiet = false
     @State private var showingFoodLog = false
-    @State private var showingCamera = false
+    @State private var cameraMeal: MealType? // The camera sheet is closed while this is nil
     @State private var showingProfile = false
-    @State private var selectedMealType: MealType = .breakfast
     
     private var activeDietPlan: DietPlan? {
         dietPlans.first { $0.isActive }
@@ -91,7 +90,7 @@ struct DietMainView: View {
                             Label("Food Log", systemImage: "list.bullet")
                         }
                         
-                        Button(action: { showingCamera = true }) {
+                        Button(action: { cameraMeal = .breakfast }) {
                             Label("Scan Food", systemImage: "camera")
                         }
                     } label: {
@@ -125,8 +124,8 @@ struct DietMainView: View {
         .sheet(isPresented: $showingFoodLog) {
             FoodLogView()
         }
-        .sheet(isPresented: $showingCamera) {
-            NativeCameraView(selectedMealType: selectedMealType)
+        .sheet(item: $cameraMeal) { mealType in
+            NativeCameraView(selectedMealType: mealType)
         }
         .sheet(isPresented: $showingProfile) {
             ProfileView()
@@ -195,7 +194,7 @@ struct DietMainView: View {
             
             // Quick Actions
             HStack(spacing: 12) {
-                Button(action: { showingCamera = true }) {
+                Button(action: { cameraMeal = .breakfast }) {
                     HStack {
                         Image(systemName: "camera.fill")
                         Text("Scan Food")
@@ -326,8 +325,7 @@ struct DietMainView: View {
                 HStack(spacing: 12) {
                     ForEach(MealType.allCases, id: \.self) { mealType in
                         MealTypeCard(mealType: mealType) {
-                            selectedMealType = mealType
-                            showingCamera = true
+                            cameraMeal = mealType
                         }
                     }
                 }

@@ -12,9 +12,9 @@ struct FoodLogView: View {
     @Query private var foodEntries: [FoodEntry]
     @Query private var dietPlans: [DietPlan]
     
-    @State private var showingAddFood = false
-    @State private var showingCamera = false
-    @State private var selectedMealType: MealType = .breakfast
+    // The meal each sheet adds food to. The sheet is closed while this is nil.
+    @State private var addFoodMeal: MealType?
+    @State private var cameraMeal: MealType?
     
     private var todayEntries: [FoodEntry] {
         let calendar = Calendar.current
@@ -62,11 +62,11 @@ struct FoodLogView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
-                        Button(action: { showingAddFood = true }) {
+                        Button(action: { addFoodMeal = .breakfast }) {
                             Label("Add Food Manually", systemImage: "plus")
                         }
                         
-                        Button(action: { showingCamera = true }) {
+                        Button(action: { cameraMeal = .breakfast }) {
                             Label("Scan with Camera", systemImage: "camera")
                         }
                     } label: {
@@ -75,11 +75,11 @@ struct FoodLogView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingAddFood) {
-            AddFoodView(selectedMealType: selectedMealType)
+        .sheet(item: $addFoodMeal) { mealType in
+            AddFoodView(selectedMealType: mealType)
         }
-        .sheet(isPresented: $showingCamera) {
-            NativeCameraView(selectedMealType: selectedMealType)
+        .sheet(item: $cameraMeal) { mealType in
+            NativeCameraView(selectedMealType: mealType)
         }
     }
     
@@ -159,8 +159,7 @@ struct FoodLogView: View {
                 HStack(spacing: 12) {
                     ForEach(MealType.allCases, id: \.self) { mealType in
                         Button(action: {
-                            selectedMealType = mealType
-                            showingCamera = true
+                            cameraMeal = mealType
                         }) {
                             VStack(spacing: 8) {
                                 Image(systemName: "camera.fill")
@@ -204,8 +203,7 @@ struct FoodLogView: View {
                     .foregroundColor(.secondary)
                 
                 Button(action: {
-                    selectedMealType = mealType
-                    showingAddFood = true
+                    addFoodMeal = mealType
                 }) {
                     Image(systemName: "plus.circle.fill")
                         .foregroundColor(.blue)

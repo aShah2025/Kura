@@ -9,8 +9,7 @@ import SwiftUI
 
 struct QuickFoodTestView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var showingCamera = false
-    @State private var selectedMealType: MealType = .breakfast
+    @State private var cameraMeal: MealType? // The camera sheet is closed while this is nil
     
     private var currentMealType: MealType {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -47,8 +46,7 @@ struct QuickFoodTestView: View {
                     ], spacing: 12) {
                         ForEach(MealType.allCases, id: \.self) { mealType in
                             Button(action: {
-                                selectedMealType = mealType
-                                showingCamera = true
+                                cameraMeal = mealType
                             }) {
                                 VStack(spacing: 8) {
                                     Image(systemName: mealType.systemImage)
@@ -110,8 +108,8 @@ struct QuickFoodTestView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingCamera) {
-            NativeCameraView(selectedMealType: selectedMealType)
+        .sheet(item: $cameraMeal) { mealType in
+            NativeCameraView(selectedMealType: mealType)
         }
     }
 }

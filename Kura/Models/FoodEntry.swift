@@ -47,12 +47,14 @@ final class FoodEntry {
     }
 }
 
-enum MealType: String, CaseIterable, Codable {
+enum MealType: String, CaseIterable, Codable, Identifiable {
     case breakfast = "Breakfast"
     case lunch = "Lunch"
     case dinner = "Dinner"
     case snack = "Snack"
     case other = "Other"
+    
+    var id: Self { self }
     
     var systemImage: String {
         switch self {
