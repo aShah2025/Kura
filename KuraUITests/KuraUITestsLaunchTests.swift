@@ -2,8 +2,6 @@
 //  KuraUITestsLaunchTests.swift
 //  KuraUITests
 //
-//  Created by Aaditya Shah on 8/6/25.
-//
 
 import XCTest
 

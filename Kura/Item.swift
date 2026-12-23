@@ -2,8 +2,6 @@
 //  Item.swift
 //  Kura
 //
-//  Created by Aaditya Shah on 8/6/25.
-//
 
 import Foundation
 import SwiftData
